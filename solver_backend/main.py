@@ -21,6 +21,8 @@ app.add_middleware(
 
 # Ambil API Key dari environment variable GEMINI_API_KEY
 API_KEY = os.getenv("GEMINI_API_KEY")
+if not API_KEY:
+    print("⚠️ WARNING: GEMINI_API_KEY tidak ditemukan di environment variables atau file .env!")
 
 @app.post("/solve")
 async def solve_problem(file: UploadFile = File(...)):
